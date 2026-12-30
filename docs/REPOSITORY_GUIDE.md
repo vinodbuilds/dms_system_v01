@@ -40,7 +40,7 @@ fusion.
 | Path | Responsibility | Notes |
 |---|---|---|
 | `run_dms.py` | Canonical application launcher | The single supported entry point for the complete integrated demo. |
-| `.github/workflows/` | Automated checks | Workflow triggers are branch-specific; check the run attached to the commit being assessed. |
+| `.github/workflows/` | Automated checks | Test workflows run on pushes and pull requests targeting `main`. |
 | `config/` | Runtime settings | Driver thresholds and optional thermal settings. |
 | `data/` | Dataset workspace | Local/raw datasets are normally gitignored. |
 | `demo/` | Generated recordings | Keep private video out of public Git history. |
@@ -62,25 +62,17 @@ fusion.
 | `tests/` | Automated tests | Unit/contract coverage; passing tests do not replace hardware validation. |
 | `tools/` | Developer utilities | See `tools/README.md`; paths remain stable for existing commands. |
 
-## Branch responsibilities
+## Branch policy
 
-Keep the independent development lines separate until their changes have been
-reviewed and tested against the intended base.
+This repository is maintained on a single shared branch: `main`. The RGB
+pipeline, thermal experiments, runtime preview integration, tests and
+repository documentation are all present in that branch. Historical branch
+labels from earlier development are not active remote branches and should not
+be used as checkout or deployment instructions.
 
-- `main`: default published branch.
-- `baseline/normal-camera-v1`: preserved normal-camera reference.
-- `audit/driver-monitoring-fixes`: focused driver-monitoring fixes.
-- `feature/thermal-camera`: earlier thermal development line.
-- `feature/dual-camera-fusion`: integrated RGB demo and optional thermal
-  preview branch. “Integration” refers to runtime/preview coordination, not
-  validated RGB/thermal model fusion.
-- `chore/repository-organization`: earlier documentation cleanup based on
-  the thermal development line.
-- `chore/project-structure-cleanup`: current documentation and launcher
-  consistency cleanup based on `feature/dual-camera-fusion`.
-
-Do not merge branches merely to reduce the branch count. Review ancestry,
-diffs, tests and hardware requirements before integration.
+Commit approved work directly to `main` for this shared repository. Keep the
+original project repository separate; do not change its remotes or push there
+when the intended destination is this repository.
 
 ## Data and model preservation
 
@@ -95,14 +87,13 @@ diffs, tests and hardware requirements before integration.
 
 ## Safe change workflow
 
-1. Start from the branch that owns the feature.
+1. Start from `main`; this repository is maintained on a single branch.
 2. Keep structural/documentation changes separate from detector behavior
    changes.
 3. When a path must change, update imports, scripts, tests and documentation
    together.
 4. Run targeted tests and compile checks after the change.
-5. Review `git diff --stat`, `git diff --check` and the complete diff.
-6. Do not merge into `main` without review.
+5. Review `git diff --stat`, `git diff --check` and the complete diff before committing to `main`.
 
 ## Validation language
 

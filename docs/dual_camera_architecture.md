@@ -12,17 +12,15 @@ The Raspberry Pi Global Shutter Camera (SC0715) remains the primary detailed
 face/eye camera. The MLX90640 is a separate low-resolution thermal channel for
 coarse person-presence and temperature-pattern experiments.
 
-## Branch boundaries
+## Repository branch state
 
-- Frozen normal-camera reference: `baseline/normal-camera-v1`.
-- Earlier thermal development line: `feature/thermal-camera`.
-- Integrated RGB demo and optional MLX90640 preview: `feature/dual-camera-fusion`.
-- Integration here refers to runtime/preview coordination, not validated
-  RGB/thermal inference fusion. The current thermal UI acquires/displays the
-  32×24 temperature array while RGB remains the detailed driver monitor.
+The RGB baseline documentation, thermal experiments, and integrated preview
+code are all included in the single maintained branch, `main`. Earlier branch
+names are historical development labels, not active remote branches.
 
-Keep the baseline reference unchanged. Do not merge development lines without
-reviewing the complete diff, import paths, tests and hardware requirements.
+The runtime integration refers to acquisition and preview coordination, not
+validated RGB/thermal inference fusion. The thermal UI acquires/displays the
+32×24 temperature array while RGB remains the detailed driver monitor.
 
 ## MLX90640-specific implementation
 
@@ -128,8 +126,8 @@ visualization; it does not claim to detect drowsiness, eyes, or yawning.
 
 ## Dual-camera runtime integration
 
-The integration branch `feature/dual-camera-fusion` runs the existing RGB
-`DriverMonitor` continuously and can poll the MLX90640 channel alongside it.
+The integrated runtime in `main` runs the existing RGB `DriverMonitor`
+continuously and can poll the MLX90640 channel alongside it.
 The thermal channel is opt-in in `config/drowsiness.toml`:
 
 ```toml
@@ -154,5 +152,6 @@ source of eye, yawn, head-pose, and phone-related states.
 This is an acquisition/integration scaffold, not completed sensor fusion.
 Before enabling a thermal presence decision, collect the sensor dataset in the
 final mounting position, train and validate the presence model on separate
-sessions, then add confidence-aware fusion tests. Do not merge this branch
-into `main` until the integration tests and hardware validation pass.
+sessions, then add confidence-aware fusion tests. The code is already in
+`main`; that does not mean the thermal hardware or sensor-fusion behavior has
+been validated.

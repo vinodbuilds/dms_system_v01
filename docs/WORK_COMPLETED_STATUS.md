@@ -1,10 +1,8 @@
 # Repository Work Summary and Current Status
 
 Last consolidated: 2026-12-30
-Organization branch: `chore/project-structure-cleanup`
-Integration source branch: `feature/dual-camera-fusion`
-Normal-camera reference branch: `baseline/normal-camera-v1`
-Default branch: `main`
+Repository: `vinodbuilds/dms_system_v01`
+Active branch: `main` (single-branch repository)
 
 ## 1. What is in the VS Code project / repository
 
@@ -32,8 +30,9 @@ tracked project contains the following major areas:
 - `docs/`: baseline, architecture, sensor setup, data collection and
   limitations.
 - `requirements.txt`, `requirements-pi.txt` and
-  `requirements-mlx90640.txt`: development, Raspberry Pi and MLX90640
-  runtime dependencies.
+  `requirements-yolo.txt`, `requirements-pi.txt` and
+  `requirements-mlx90640.txt`: YOLO, Raspberry Pi and MLX90640-specific
+  dependencies.
 
 ## 2. Normal RGB camera work
 
@@ -56,9 +55,9 @@ Camo index-0 attempt returned blank frames. Camo-to-Python capture is therefore
 not marked verified. A live camera index must be confirmed by visible frames,
 not by `VideoCapture.isOpened()` alone.
 
-The frozen RGB reference is documented in `docs/normal_camera_baseline.md`.
-The baseline branch was created separately so thermal experiments do not
-change that reference.
+The historical RGB reference state is documented in
+`docs/normal_camera_baseline.md` and identified by its source commit. It is a
+documentation snapshot, not a separate active Git branch.
 
 ## 3. Earlier high-resolution thermal landmark prototype (SF-TL54)
 
@@ -149,26 +148,27 @@ The Raspberry Pi Global Shutter RGB camera remains the primary detailed eye
 and face sensor. Do not use the old five-output thermal ONNX interface as if
 it were compatible with the MLX90640 CNN.
 
-## 6. Branch and integration state
+## 6. Main branch and integration state
 
-- `main` remains the default branch.
-- `baseline/normal-camera-v1` remains the preserved normal-camera reference.
-- `feature/thermal-camera` retains the earlier thermal development line.
-- `feature/dual-camera-fusion` contains the integrated RGB demo launcher and
-  optional MLX90640 preview selector. The thermal pane is an acquisition and
-  visualization path; validated RGB/thermal inference fusion is not present.
-- `chore/project-structure-cleanup` is based on
-  `feature/dual-camera-fusion` and is limited to repository navigation,
-  documentation consistency and making the legacy launcher delegate to the
-  single root launcher.
+The repository is maintained on one branch: `main`. It contains the normal
+RGB driver-monitoring pipeline, occupant detection, experimental rPPG and
+alerts, thermal acquisition and preview code, tests, tools, and documentation.
+The repository has no active feature or baseline branches; branch names from
+earlier development are historical provenance only.
 
-The organization changes do not alter driver thresholds, detection logic,
-model weights, camera acquisition settings or thermal sensor behavior.
+The full application is launched from the repository root with
+`python run_dms.py`. That launcher delegates to `src/demo_recorder.py`.
+The optional thermal view reports raw MLX90640 sensor information; validated
+RGB/thermal model-level inference fusion is not present.
+
+The repository-organization changes do not alter driver thresholds, detection
+logic, model weights, camera acquisition settings or thermal sensor behavior.
 
 ## 7. Files intentionally not committed
 
-The repository's `.gitignore` intentionally excludes model weights and data.
-The following remain local unless explicitly published separately:
+The repository's `.gitignore` intentionally excludes downloaded/trained model
+weights and local datasets. The root `yolov8n.pt` is intentionally tracked; the
+following additional assets remain local unless explicitly published separately:
 
 - `models/thermal_landmarks_resnet18_best.pt`
 - `models/thermal_landmarks_resnet18_aug_best.pt`
@@ -189,7 +189,7 @@ location with the appropriate permissions and licenses.
 Two local preparation/training helpers used during the original SF-TL54
 training (`tools/prepare_sftl_manifest.py` and
 `tools/train_sftl_landmarks.py`) were not found in the current GitHub
-feature-branch tree during this audit. If these files still exist in the local
+main-branch tree during this audit. If these files still exist in the local
 VS Code workspace and are needed to reproduce the original training from
 scratch, review and commit them separately.
 

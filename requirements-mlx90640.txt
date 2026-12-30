@@ -1,4 +1,6 @@
+# Optional Raspberry Pi MLX90640 sensor dependencies.
+# Install on top of the project's main requirements when using the I2C sensor.
 adafruit-blinka>=8.0
 adafruit-circuitpython-mlx90640>=1.3
-numpy>=1.24
-opencv-python>=4.8
+numpy>=1.26.4,<2
+opencv-contrib-python>=4.10,<5

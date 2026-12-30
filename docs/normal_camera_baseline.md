@@ -1,17 +1,17 @@
-# Frozen Normal-Camera Baseline
+# Historical Normal-Camera Baseline
 
 ## Purpose
 
-This branch records the current non-thermal camera implementation as the
-reference baseline for the Occupant Detection & Driver Monitoring System.
+This document records the normal RGB driver-monitoring implementation as a
+historical reference point for the Occupant Detection & Driver Monitoring
+System. It is a source-code snapshot documented inside the single maintained
+repository branch, `main`; it is not a separate active Git branch.
 
-- Baseline branch: `baseline/normal-camera-v1`
 - Source implementation commit: `b2ee088db4784fc21c79246b02c03c7b9203ee71`
-- Source branch at freeze: `audit/driver-monitoring-fixes`
-- Focused GitHub Actions run: [52337519795](https://github.com/adishetty112/occupant-dms-autoliv./actions/runs/52337519795)
-- Result at freeze: 27 focused tests passed (22 eye-condition tests and 5 alert-engine tests).
+- Focused GitHub Actions run at the time: [52337519795](https://github.com/adishetty112/occupant-dms-autoliv./actions/runs/52337519795)
+- Result recorded at that snapshot: 27 focused tests passed (22 eye-condition tests and 5 alert-engine tests).
 
-## Included in this baseline
+## Included in this reference state
 
 - Standard webcam / visible-light RGB capture through OpenCV.
 - MediaPipe Face Mesh landmarks.
@@ -38,13 +38,13 @@ as thermal imaging.
 
 ## Change policy
 
-Treat this branch as the reference snapshot. Do not add thermal-camera code to
-this branch. Start thermal development from a separate feature branch and
-preserve this baseline unchanged for comparison and rollback.
+Use the source commit above as a historical comparison point when evaluating
+later changes to the RGB pipeline. The current repository is maintained on
+`main`; the old baseline branch label is not an active remote branch.
+Changes to the current RGB implementation should be reviewed and tested in
+the main working tree.
 
-The branch name is a repository convention; it is not a GitHub-enforced
-read-only branch-protection rule. The project remains a research/demo
-prototype, not an automotive-qualified safety system. The focused unit tests
-do not establish camera-level accuracy. Validate with separately labelled
-recordings from multiple people, lighting conditions, camera placements, and
-eyewear types before relying on any detector.
+The project remains a research/demo prototype, not an automotive-qualified
+safety system. The focused unit tests do not establish camera-level accuracy.
+Validate with separately labelled recordings from multiple people, lighting
+conditions, camera placements, and eyewear types before relying on any detector.

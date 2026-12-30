@@ -3,11 +3,9 @@ name: Thermal camera pipeline tests
 on:
   workflow_dispatch:
   push:
-    branches:
-      - feature/thermal-camera
+    branches: [main]
   pull_request:
-    branches:
-      - main
+    branches: [main]
 
 jobs:
   thermal-tests:
@@ -24,11 +22,18 @@ jobs:
       - name: Install minimal test dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install numpy opencv-python-headless
+          python -m pip install numpy==1.26.4 opencv-python-headless==4.11.0.86
 
       - name: Compile thermal modules
         run: |
-          python -m py_compile             src/thermal/frame.py             src/thermal/preprocessing.py             src/thermal/onnx_driver_model.py             src/thermal/driver_monitor.py             src/thermal/opencv_source.py             src/driver/monitor_factory.py             tools/run_thermal_demo.py \
+          python -m py_compile \
+            src/thermal/frame.py \
+            src/thermal/preprocessing.py \
+            src/thermal/onnx_driver_model.py \
+            src/thermal/driver_monitor.py \
+            src/thermal/opencv_source.py \
+            src/driver/monitor_factory.py \
+            tools/run_thermal_demo.py \
             tools/run_dms.py
 
       - name: Test thermal frame, preprocessing, and monitor

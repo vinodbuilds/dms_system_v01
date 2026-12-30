@@ -3,11 +3,9 @@ name: Eye condition logic tests
 on:
   workflow_dispatch:
   push:
-    branches:
-      - audit/driver-monitoring-fixes
+    branches: [main]
   pull_request:
-    branches:
-      - main
+    branches: [main]
 
 jobs:
   eye-condition-tests:

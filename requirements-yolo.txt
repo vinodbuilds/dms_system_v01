@@ -1,0 +1,7 @@
+# Install after requirements.txt:
+#   python -m pip install --no-deps -r requirements-yolo.txt
+#
+# Ultralytics' other runtime dependencies are listed in requirements.txt.
+# --no-deps is intentional: MediaPipe uses opencv-contrib-python, while
+# Ultralytics normally adds opencv-python into the same cv2 namespace.
+ultralytics==8.4.87

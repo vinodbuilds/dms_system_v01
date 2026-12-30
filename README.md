@@ -16,7 +16,7 @@ An AI-powered automotive safety system for real-time occupant classification, dr
 
 ## Project Overview
 
-This branch is a **research/demo prototype** for driver monitoring and basic
+This repository is a **research/demo prototype** for driver monitoring and basic
 occupant presence detection. It is not an automotive-qualified safety system.
 
 See [docs/WORK_COMPLETED_STATUS.md](docs/WORK_COMPLETED_STATUS.md) for the
@@ -25,15 +25,16 @@ local-only artifacts, and remaining hardware validation.
 
 ## Normal RGB pipeline and separate thermal development
 
-The normal RGB pipeline remains the detailed face/eye reference and is
-preserved separately on `baseline/normal-camera-v1`. This working branch
-also contains isolated thermal experiments under `src/thermal/` and
-`tools/run_mlx90640_*`. The MLX90640 55° target is a 32×24 temperature array,
-so its initial ML task is coarse person presence, not facial landmarks or
-drowsiness. See [docs/dual_camera_architecture.md](docs/dual_camera_architecture.md)
+The single `main` branch contains the normal RGB driver-monitoring pipeline
+and the separate MLX90640 thermal acquisition experiments under `src/thermal/`
+and `tools/run_mlx90640_*`. The normal RGB reference state is documented in
+[docs/normal_camera_baseline.md](docs/normal_camera_baseline.md); it is a
+historical code snapshot, not a separate active branch. The MLX90640 55° target
+is a 32×24 temperature array, so its initial ML task is coarse person presence,
+not facial landmarks or drowsiness. See [docs/dual_camera_architecture.md](docs/dual_camera_architecture.md)
 and [docs/mlx90640_model.md](docs/mlx90640_model.md).
 
-## Implemented in this branch
+## Implemented in the main branch
 
 ### Driver monitoring
 - FaceAttribNet (ONNX Runtime) predicts eye openness, transparent eyeglasses,
@@ -79,8 +80,9 @@ and [docs/mlx90640_model.md](docs/mlx90640_model.md).
   training/inference pipeline. It requires real sensor captures before weights
   can be trained.
 
-Model weights and captured data are intentionally excluded from Git by
-`.gitignore`. See [the full work status](docs/WORK_COMPLETED_STATUS.md).
+Downloaded/trained model assets and captured datasets are intentionally
+excluded from Git by `.gitignore`. The root `yolov8n.pt` is the deliberate
+tracked model asset used by the RGB pipeline. See [the full work status](docs/WORK_COMPLETED_STATUS.md).
 
 ## Not implemented / not validated
 
@@ -91,7 +93,7 @@ Model weights and captured data are intentionally excluded from Git by
 - Infant-left-alone detection from live camera input.
 - Seatbelt detection or per-seat occupancy mapping.
 - Validated HRV-based stress estimation.
-- A backend API or React dashboard in this branch.
+- A backend API or React dashboard in this repository.
 
 See [the detection capability matrix](docs/detection_classes.md) and
 [the sunglasses validation guide](docs/sunglasses_detection.md) for limitations
@@ -110,7 +112,7 @@ and required evaluation steps.
 | Alerts | Python alert engine + JSON log |
 | Camera demo | OpenCV VideoCapture / VideoWriter |
 
-A FastAPI backend and React dashboard are not included in the current branch.
+A FastAPI backend and React dashboard are not included in the current repository.
 
 ## Repository Structure
 
@@ -146,7 +148,8 @@ occupant-dms-autoliv/
 ├── tests/                        # Unit and contract tests
 ├── tools/                        # Capture, calibration, evaluation and research
 │   └── README.md                 # Tool index and safe run commands
-├── requirements.txt              # Existing development dependency set
+├── requirements.txt              # Python 3.11 runtime/research dependencies
+├── requirements-yolo.txt         # Ultralytics package (installed without duplicate OpenCV deps)
 ├── requirements-pi.txt           # Optional Raspberry Pi serial dependency
 ├── requirements-mlx90640.txt     # Optional MLX90640 dependencies
 ├── THIRD_PARTY_NOTICES.md        # Third-party notices
@@ -166,12 +169,15 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
-python -m pip install onnxruntime
+python -m pip install --no-deps -r requirements-yolo.txt
 python tools/download_face_attribute_model.py
 ```
 
-The FaceAttribNet ONNX weights are downloaded separately and checksum-verified.
-Do not commit the downloaded model file to Git.
+Ultralytics is installed with `--no-deps` intentionally: MediaPipe requires
+`opencv-contrib-python`, while a normal Ultralytics install adds a second OpenCV
+package that shares the `cv2` namespace. Its other runtime dependencies are
+listed in `requirements.txt`. The FaceAttribNet ONNX weights are downloaded
+separately and checksum-verified. Do not commit the downloaded model file to Git.
 
 ## Run the Complete DMS (single entry point)
 
@@ -228,13 +234,13 @@ from the same recording as independent train/test samples.
 | Abnormal breathing | Experimental rPPG breathing estimate |
 
 Infant-alone, seatbelt-off, and physiological high-stress alerts have no live
-detector in this branch and are not claimed as implemented.
+detector in this repository and are not claimed as implemented.
 
 ## Validation Status
 
 No automotive accuracy claim is made. Each condition must be evaluated on
 separate recordings from multiple people, camera positions, lighting levels and
-eyewear types. The model and thresholds in this branch are starting points for
+eyewear types. The model and thresholds in this repository are starting points for
 research, not production safety limits.
 
 ## Drowsiness calibration and STM32 output
